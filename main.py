@@ -19,6 +19,9 @@ ENTRY = (
 def main() -> None:
     assert 1 <= len(ENTRY) <= 199, f"entry length {len(ENTRY)} out of range"
     assert ENTRY.strip(), "entry must not be only whitespace"
+    # One line, one sentence: no newline, ends on a full stop.
+    assert "\n" not in ENTRY, "entry must be a single line"
+    assert ENTRY.rstrip().endswith("."), "entry must be one sentence"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
